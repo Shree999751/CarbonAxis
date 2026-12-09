@@ -35,6 +35,17 @@ CarbonAxis is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon foo
    http://localhost:3030/
    ```
 
+## Deploy on Render
+
+This repository includes a [`render.yaml`](render.yaml) Blueprint for one-click deployment on [Render](https://render.com):
+
+1. Go to the [Render Dashboard](https://dashboard.render.com/) and click **New +** → **Blueprint** (or **Web Service**).
+2. Connect your GitHub repository: `Shree999751/CarbonAxis`.
+3. Render automatically detects `render.yaml` (`npm install` / `npm start` / `/api/health`).
+4. Click **Apply** — your live URL (e.g., `https://carbonaxis.onrender.com`) will be ready in ~1–2 minutes.
+
+> **Note:** On Render's free tier, local disk writes reset when the service spins down. For permanent server-side persistence of `data/` and `uploads/`, attach a Render Persistent Disk on a paid instance.
+
 ### Project Structure
 
 ```
