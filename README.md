@@ -1,6 +1,6 @@
-# GreenLedger — Enterprise GHG & Carbon Accounting Engine
+# CarbonAxis — Enterprise GHG & Carbon Accounting Engine
 
-GreenLedger is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon footprint management platform. Built to support dual Scope 2 accounting, 15 Scope 3 categories, BRSR (SEBI), CSRD (ESRS E1), GHG Protocol, and CDP reporting standards.
+CarbonAxis is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon footprint management platform. Built to support dual Scope 2 accounting, 15 Scope 3 categories, BRSR (SEBI), CSRD (ESRS E1), GHG Protocol, and CDP reporting standards.
 
 ## Features
 
@@ -16,30 +16,19 @@ GreenLedger is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon fo
 
 ## Getting Started
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- npm
-
 ### Installation & Run
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Shree999751/GHG-Calculator-Big-4-.git
-   cd GHG-Calculator-Big-4-
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Start the server:
+2. Start the server:
    ```bash
    npm start
    ```
 
-4. Open your browser and navigate to:
+3. Open your browser and navigate to:
    ```
    http://localhost:3030/
    ```
@@ -47,12 +36,11 @@ GreenLedger is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon fo
 ### Project Structure
 
 ```
-├── data/                  # Workspace state and backup snapshots
-├── uploads/               # Evidence attachments (invoices, receipts)
-├── greenledger-redesign-v3.html  # Main application frontend
-├── index.html             # Application entry point
-├── server.js              # Express REST API & SSE backend server
-├── test_api.js            # Automated backend integration test suite
-├── package.json           # Dependencies and scripts
-└── README.md              # Project documentation
+├── data/               # Workspace state and backup snapshots
+├── uploads/            # Evidence attachments (invoices, receipts)
+├── index.html          # Main application frontend
+├── server.js           # Express REST API & SSE backend server
+├── test_api.js         # Automated backend integration test suite
+├── package.json        # Dependencies and scripts
+└── README.md           # Project documentation
 ```

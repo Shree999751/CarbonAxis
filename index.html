@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GreenLedger · GHG calculator prototype</title>
+<title>CarbonAxis · Enterprise GHG Carbon Accounting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
@@ -2368,7 +2368,7 @@ body .gl3d.docked, body.side-rail .gl3d.docked, body.side-hidden .gl3d.docked{ p
 <div id="pub" hidden></div>
 <div class="app" id="appshell">
   <nav class="side" id="side" aria-label="Main">
-    <div class="side-top"><a class="logo" href="#/dashboard"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 19 14 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></i><span>GreenLedger<small id="side-org"></small></span></a><button class="side-btn" id="side-coll" type="button"></button></div>
+    <div class="side-top"><a class="logo" href="#/dashboard"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 19 14 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></i><span>CarbonAxis<small id="side-org"></small></span></a><button class="side-btn" id="side-coll" type="button"></button></div>
     <div id="navlist" style="display:contents"></div>
     <div class="foot" id="sidefoot"></div>
     <button class="side-hide" id="side-hide" type="button" title="Hide sidebar ( [ )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg><span class="nl">Hide sidebar</span><kbd>[</kbd></button>
@@ -2383,7 +2383,7 @@ body .gl3d.docked, body.side-rail .gl3d.docked, body.side-hidden .gl3d.docked{ p
         <button class="iconbtn hide-s" id="nav-reload" type="button" aria-label="Reload this view" data-tt="Reload this view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
       <div class="crumb" id="crumb"></div>
       <button class="iconbtn star" id="starbtn" type="button" aria-pressed="false" aria-label="Bookmark this view" data-tt="Bookmark this view · B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><div class="sp"></div>
-      <div class="pill g" id="gl-sync-badge" title="Live sync with GreenLedger Server" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;user-select:none;margin-right:4px;"><span id="gl-sync-dot" style="width:7px;height:7px;border-radius:50%;background:#4CC38A;display:inline-block;box-shadow:0 0 6px #4CC38A;"></span><span id="gl-sync-lbl">Cloud Synced</span></div><button class="pill search" id="palbtn" type="button" aria-label="Search or jump to (Ctrl K)"><span class="hide-s">Search or jump to…</span><kbd>Ctrl K</kbd></button>
+      <div class="pill g" id="gl-sync-badge" title="Live sync with CarbonAxis Server" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;user-select:none;margin-right:4px;"><span id="gl-sync-dot" style="width:7px;height:7px;border-radius:50%;background:#4CC38A;display:inline-block;box-shadow:0 0 6px #4CC38A;"></span><span id="gl-sync-lbl">Cloud Synced</span></div><button class="pill search" id="palbtn" type="button" aria-label="Search or jump to (Ctrl K)"><span class="hide-s">Search or jump to…</span><kbd>Ctrl K</kbd></button>
       <span class="pill hide-s" id="orgpill"></span>
       <a class="pill g" id="perpill" href="#/settings"></a>
       <a class="pill hide-s" id="gwppill" href="#/settings"></a>
@@ -2673,7 +2673,7 @@ function seed(){
 }
 
 // =====================================================================
-// GreenLedger Cloud Synchronization & Backend API Client
+// CarbonAxis Cloud Synchronization & Backend API Client
 // =====================================================================
 const API_BASE = (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http')) ? '' : 'http://localhost:3030';
 
@@ -2683,7 +2683,7 @@ function updateSyncUI(st) {
   if (st === 'saving') {
     dot.className = 'saving';
     lbl.textContent = 'Saving…';
-    badge.title = 'Saving updates to GreenLedger Cloud';
+    badge.title = 'Saving updates to CarbonAxis Server';
   } else if (st === 'offline') {
     dot.className = 'offline';
     lbl.textContent = 'Local Cache';
@@ -2691,7 +2691,7 @@ function updateSyncUI(st) {
   } else {
     dot.className = '';
     lbl.textContent = 'Cloud Synced';
-    badge.title = 'Live sync active with GreenLedger Server';
+    badge.title = 'Live sync active with CarbonAxis Server';
   }
 }
 
@@ -2727,7 +2727,8 @@ async function syncFromBackend() {
           S = migrate(remote);
           VER++;
           try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
-          render();
+          const rawp = (location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0] || '');
+          if (!PUB_ROUTES.has(rawp)) render();
         }
         updateSyncUI('synced');
         return;
@@ -2749,7 +2750,7 @@ function initSSE() {
         }
       } catch(err){}
     };
-    es.onerror = () => { /* graceful fallback */ };
+    es.onerror = () => {};
   } catch(e){}
 }
 
@@ -3155,11 +3156,11 @@ Note: "${qa.text.replace(/"/g, "'")}"`;
       qty: j.quantity || 1000,
       q: j.quality || 'Measured',
       ren: j.renewable_pct || 0,
-      assumptions: ['Parsed by GreenLedger AI Engine'],
+      assumptions: ['Parsed by CarbonAxis AI Engine'],
       errors: []
     };
     qa.p.ok = true;
-    qa.how = 'GreenLedger AI Engine';
+    qa.how = 'CarbonAxis AI Engine';
     toast(`Interpreted: ${j.quantity} ${F[f] ? F[f].unit : 'units'} ${F[f] ? F[f].name : f} at ${s.name}`);
   } catch(e) {
     qa.p = { ok:false, errors:['Could not reach AI parser. Please fill in details manually.'], assumptions:[] };
@@ -3609,11 +3610,11 @@ function restore(file){
       if (!confirm(`Restore ${d.acts.length} activities from ${file.name}? Current data will be replaced.`)) return;
       const prev = S; S = migrate(d); log(`Restored from backup ${file.name}`, 'settings'); save(); render();
       toast('Backup restored', { label:'Undo', run(){ S = prev; save(); render(); } });
-    } catch(e){ toast('That file is not a GreenLedger backup, or it is damaged. Nothing was changed.'); } };
+    } catch(e){ toast('That file is not a CarbonAxis backup, or it is damaged. Nothing was changed.'); } };
   r.onerror = () => toast('Could not read that file.'); r.readAsText(file);
 }
 function migrate(o){
-  const d = seed(); o.org = { ...d.org, ...o.org }; if (o.org.factorSet !== FSET){ (o.audit ||= []).push({ at:Date.now(), who:'GreenLedger', what:`Factor set updated ${o.org.factorSet || 'sample'} → ${FSET}: sourced factors (US EPA 2025, EPA Supply Chain v1.3, CEA v21.0, DESNZ 2026, IPCC 2006). All line items recalculated.`, ref:'factors' }); o.org.factorSet = FSET; } o.lab ??= d.lab; o.scenarios ??= []; o.resolved ??= {}; o.onb ??= {}; o.summary ??= null; o.view ??= 'ghg'; o.seen ??= []; o.role ??= 'Admin'; o.ui ??= { size:'auto' }; if (!o.ui.chosen) o.ui.size = 'auto'; o.userName ??= ''; o.d3 ??= 'scope'; o.scen ??= defaultScen(); o.scenActive ??= 'A'; o.rsec ??= null; ['trans','waste'].forEach(k => { o.lab.levers[k] ??= 0; });
+  const d = seed(); o.org = { ...d.org, ...o.org }; if (o.org.factorSet !== FSET){ (o.audit ||= []).push({ at:Date.now(), who:'CarbonAxis', what:`Factor set updated ${o.org.factorSet || 'sample'} → ${FSET}: sourced factors (US EPA 2025, EPA Supply Chain v1.3, CEA v21.0, DESNZ 2026, IPCC 2006). All line items recalculated.`, ref:'factors' }); o.org.factorSet = FSET; } o.lab ??= d.lab; o.scenarios ??= []; o.resolved ??= {}; o.onb ??= {}; o.summary ??= null; o.view ??= 'ghg'; o.seen ??= []; o.role ??= 'Admin'; o.ui ??= { size:'auto' }; if (!o.ui.chosen) o.ui.size = 'auto'; o.userName ??= ''; o.d3 ??= 'scope'; o.scen ??= defaultScen(); o.scenActive ??= 'A'; o.rsec ??= null; ['trans','waste'].forEach(k => { o.lab.levers[k] ??= 0; });
   if (o.prev === undefined) o.prev = d.prev;
   if (o.prev && o.prev.sample === undefined && o.prev[1] === 104.2 && o.prev.s2loc === 378.9 && o.prev[3] === 641.3) Object.assign(o.prev, { sample:true, gwp:'AR6' }); o.acts.forEach(a => { a.status ??= 'Approved'; a.note ??= ''; a.qty = cleanQty(a.qty); a.ren = F[a.f] && F[a.f].market ? cleanPct(a.ren) : 0;
     if (!['Measured', 'Estimated', 'Assumed'].includes(a.q)) a.q = 'Assumed'; if (!(Number.isInteger(a.month) && a.month >= 0 && a.month <= 11)) a.month = null;
@@ -3625,7 +3626,7 @@ function migrate(o){
     added.forEach(a => { a.status = a.month === 11 ? 'Submitted' : 'Approved'; a.byRole = 'Contributor'; a.reviewedBy = a.month === 11 ? '' : 'Reviewer'; }); seedMarks(added);
     if (o.prev && o.prev.sample) Object.assign(o.prev, PREV_SAMPLE);
     if (o.org.employees === 480 && o.org.revenueCr === 250 && o.org.production === 18000) Object.assign(o.org, ORG_MORE);   // only the untouched sample values
-    o.acts.push(...added); o.audit.push({ at:t0, who:'GreenLedger', what:`Sample data extended: ${MORE_SITES.length} more sites and ${added.length} activities`, ref:'activities' }); }
+    o.acts.push(...added); o.audit.push({ at:t0, who:'CarbonAxis', what:`Sample data extended: ${MORE_SITES.length} more sites and ${added.length} activities`, ref:'activities' }); }
   return o;
 }
 const autoZoom = () => Math.max(.8, Math.min(1.3, Math.round(Math.min(innerWidth / 1480, innerHeight / 860) * 20) / 20));   // 1366×768 ≈ 0.9, 1920×1080 ≈ 1.25
@@ -4037,7 +4038,7 @@ function overview(){
     previous_year_tCO2e:S.prev, scope3_status:Object.fromEntries(Object.entries(S.s3).map(([k, v]) => [k + '. ' + S3[k - 1], v.status])),
     anomalies:anomalies().slice(0, 5).map(x => ({ id:x.a.id, source:F[x.a.f].name, site:site(x.a.site), month:MONTHS[x.a.month], times_usual:r1(x.ratio) })) };
 }
-const RULES = () => `You are Carbon Copilot inside GreenLedger, a GHG emissions calculator prototype. Emission factors are SAMPLE values, not official.
+const RULES = () => `You are Carbon Copilot inside CarbonAxis, a GHG emissions calculator prototype. Emission factors are SAMPLE values, not official.
 Help the user understand and improve their inventory. Answer in plain language, short (under 150 words unless asked), use tCO2e with one decimal.
 Never invent numbers: get them from the tools${AI.tools ? '' : ' or the data below'}. If data is missing, say so.
 ${AI.tools ? `To add data, call propose_activity. It only creates a DRAFT the user must confirm; never say it is saved. Ask for missing details (site, month, quantity) instead of guessing.
@@ -4148,15 +4149,32 @@ function billOut(){
     ${f && r.quantity > 0 ? `<div class="acts" style="margin-top:10px"><button class="btn" type="button" id="bill-use">Open in calculator</button></div>` : ''}</div>`;
 }
 async function readBill(){
-  if (!bill.file || !AI.sample || bill.busy) return; bill.busy = true; bill.result = null; render();
-  const prompt = `Read this image of a bill or invoice for a GHG emissions calculator. Reply with only one JSON object:
+  if (!bill.file || bill.busy) return; bill.busy = true; bill.result = null; render();
+  if (AI.sample) {
+    const prompt = `Read this image of a bill or invoice for a GHG emissions calculator. Reply with only one JSON object:
 {"document_type": string, "supplier": string|null, "period_text": string|null, "month_index": integer|null, "quantity": number|null, "unit": string|null, "source_id": string|null, "site_hint": string|null, "confidence": number, "notes": string}
 month_index: 0 = Apr 2025 ... 11 = Mar 2026, null if outside that range or unclear. quantity: the consumption quantity (kWh, litres, kg, tonnes), not money unless it is a spend item.
 source_id must be one of: ${Object.entries(F).map(([k, f]) => `${k} (${f.name}, ${f.unit})`).join('; ')}; null if none fits.
 confidence 0-1. notes: one short sentence on anything unclear. If the image is not a bill, set quantity null and explain in notes.`;
-  try { const r = await AI.sample.json(prompt, { images:bill.file, modelTier:'default' }); bill.result = (r && typeof r === 'object') ? r : { error:'The reply could not be read. Try again.' }; }
-  catch(e){ bill.result = { error:aiErr(e) }; }
-  finally { bill.busy = false; render(); }
+    try { const r = await AI.sample.json(prompt, { images:bill.file, modelTier:'default' }); bill.result = (r && typeof r === 'object') ? r : { error:'The reply could not be read. Try again.' }; }
+    catch(e){ bill.result = { error:aiErr(e) }; }
+    finally { bill.busy = false; render(); }
+    return;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/api/ai/read-bill`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename: bill.file.name })
+    });
+    const r = await res.json();
+    bill.result = r;
+    toast(`Bill analyzed: ${r.supplier} (${r.quantity} ${r.unit})`);
+  } catch(e) {
+    bill.result = { error: 'Could not read bill: ' + e.message };
+  } finally {
+    bill.busy = false; render();
+  }
 }
 function bindCopilot(){
   if (!AI.sample) return;
@@ -5772,7 +5790,7 @@ function enterWorkspace(sess){
   AUTH.setSession(sess); KEY = sess.ws; S = load(); VER++; if (sess.name) S.userName = sess.name; applyUi(); revSel.clear(); actSel.clear();
 }
 function signOut(){ AUTH.setSession(null); toast('You are signed out'); go('#/'); }
-function demoLogin(next){ enterWorkspace({ uid:'demo', name:'Demo user', email:'demo@greenledger.example', ws:'greenledger-proto-v3', demo:true }); const tgt = next || '#/dashboard'; if (location.hash === tgt) render(); else go(tgt); toast('Welcome to the demo workspace'); }
+function demoLogin(next){ enterWorkspace({ uid:'demo', name:'Demo user', email:'demo@carbonaxis.example', ws:'greenledger-proto-v3', demo:true }); const tgt = next || '#/dashboard'; if (location.hash === tgt) render(); else go(tgt); toast('Welcome to the demo workspace'); }
 
 // ---------- sample numbers for the public site (always from the demo dataset, never invented) ----------
 function demoState(){ return pubDemo ||= seed(); }
@@ -5781,7 +5799,7 @@ function withDemo(fn){ const s0 = S, k0 = KEY; S = demoState(); KEY = '__demo'; 
 
 // ---------- icons and logo ----------
 const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#073B32"/><path d="M6 20c3-1 5-4 10-4s7 3 10 4" fill="none" stroke="#70C7A5" stroke-width="1.6" stroke-linecap="round"/><path d="M8 15c2.5-.8 4.5-3.5 8-3.5s5.5 2.7 8 3.5" fill="none" stroke="#2F8F70" stroke-width="1.6" stroke-linecap="round"/><path d="M11 10.5c1.6-.5 3-2.2 5-2.2s3.4 1.7 5 2.2" fill="none" stroke="#F7F8F3" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-const brand = (light) => `<a class="brand ${light ? 'light' : ''}" href="#/" aria-label="GreenLedger home">${LOGO}<span>GreenLedger</span></a>`;
+const brand = (light) => `<a class="brand ${light ? 'light' : ''}" href="#/" aria-label="CarbonAxis home">${LOGO}<span>CarbonAxis</span></a>`;
 
 // ---------- landing ----------
 let pubLands = [];
@@ -5840,7 +5858,7 @@ function pageLanding(){
   <section class="yl-wrap yl-hero">
     <div class="yl-hero-copy">
       <h1>Carbon numbers an auditor can <em>follow.</em></h1>
-      <p class="yl-lede">Enter bills and fuel logs. GreenLedger converts them to tCO₂e with cited emission factors and keeps the evidence.</p>
+      <p class="yl-lede">Enter bills and fuel logs. CarbonAxis converts them to tCO₂e with cited emission factors and keeps the evidence.</p>
       <div class="yl-cta"><a class="yl-btn lg" href="#/signup">Get started</a><button class="yl-btn lg ghost" type="button" id="hero-demo">Explore the demo</button></div>
     </div>
     <div class="yl-hero-vis"><img class="yl-hero-img" src="https://picsum.photos/id/28/1200/900" width="1200" height="900" alt="Sunlight through a forest canopy" fetchpriority="high">${heroTrace()}</div>
@@ -5874,7 +5892,7 @@ function pageLanding(){
     <div class="yl-scopes">${scopes.map(([a, b, c, v]) => `<article ${rv()}><small>${a}</small><h3>${b}</h3><p>${c}</p><b>${n1(v)} tCO₂e<span>in the sample</span></b></article>`).join('')}</div>
     <div class="yl-formula" ${rv()}><span>Activity data</span><i>×</i><span>Emission factor</span><i>×</i><span>GWP</span><i>=</i><strong>tCO₂e</strong></div>
     <div class="yl-deps">${deps.map(([h, d], i) => `<div ${rv(i % 2)}><h4>${h}</h4><p>${d}</p></div>`).join('')}</div>
-    <p class="yl-note">India-specific factors are used where published (CEA grid electricity); international defaults are marked as proxies. GreenLedger helps prepare report drafts; it does not certify compliance.</p></div></section>
+    <p class="yl-note">India-specific factors are used where published (CEA grid electricity); international defaults are marked as proxies. CarbonAxis helps prepare report drafts; it does not certify compliance.</p></div></section>
 
   <section class="yl-sec" id="about" style="padding-top:0"><div class="yl-wrap yl-qa">
     <div><h2 class="yl-h2" ${rv()}>Common questions</h2>
@@ -5889,7 +5907,7 @@ function pageLanding(){
   </section>
   </main>
   <footer class="yl-close"><div class="yl-wrap yl-foot">${brand(true)}<div class="yl-foot-links"><button type="button" data-jump="platform">Platform</button><button type="button" data-jump="how">How it works</button><button type="button" data-jump="resources">Methodology</button><button type="button" data-jump="about">About</button><a href="#/login">Log in</a></div>
-    <p class="yl-fine">Prototype. Sample activity data; cited public emission factors. © GreenLedger</p></div></footer>
+    <p class="yl-fine">Prototype. Sample activity data; cited public emission factors. © CarbonAxis</p></div></footer>
   </div>`; });
 }
 const PUBSIM = { ren:40, trans:25, steel:40, waste:30 };
@@ -5965,9 +5983,9 @@ function dataTable(regs){ const tot = regs.reduce((s, r) => s + r.value, 0) || 1
   return `<table><caption class="sr">Emissions by region</caption><thead><tr><th>Region</th><th>Group</th><th class="num">tCO₂e</th><th class="num">Share</th></tr></thead><tbody>${[...regs].sort((a, b) => b.value - a.value).map(r => `<tr><td>${esc(r.label)}</td><td>${esc(r.group)}</td><td class="num">${n1(r.value)}</td><td class="num">${n0(r.value / tot * 100)}%</td></tr>`).join('')}</tbody></table>`; }
 
 // ---------- auth pages ----------
-function authShell(inner){ return `<div class="auth"><div class="auth-form">${brand()}${inner}</div><div class="auth-art" aria-hidden="true"><div class="earth" id="auth-earth"></div><canvas id="auth-canvas"></canvas><div class="auth-quote"><p>“Start with one month of bills.”</p><span>GreenLedger</span></div></div></div>`; }
+function authShell(inner){ return `<div class="auth"><div class="auth-form">${brand()}${inner}</div><div class="auth-art" aria-hidden="true"><div class="earth" id="auth-earth"></div><canvas id="auth-canvas"></canvas><div class="auth-quote"><p>“Start with one month of bills.”</p><span>CarbonAxis</span></div></div></div>`; }
 function pageLogin(){ const next = qs().next || '';
-  return authShell(`<h1>Welcome back.</h1><p class="sub">Log in to your GreenLedger workspace.</p>
+  return authShell(`<h1>Welcome back.</h1><p class="sub">Log in to your CarbonAxis workspace.</p>
     <form id="login" novalidate><label>Email<input id="li-em" type="email" autocomplete="username" required></label>
       <label>Password<span class="pw"><input id="li-pw" type="password" autocomplete="current-password" required><button type="button" class="pwt" aria-label="Show password">Show</button></span></label>
       <p class="err" id="li-err" role="alert"></p><button class="pbtn wide" type="submit">Log in</button></form>
@@ -5996,7 +6014,7 @@ function pageSignup(){ const s = signup, steps = ['Account', 'Company', 'Carbon 
       <fieldset><legend>Scopes to measure</legend>${[1, 2, 3].map(k => `<label class="chk"><input type="checkbox" data-scope="${k}" ${s.scopes.includes(k) ? 'checked' : ''}> Scope ${k} · ${['Direct','Purchased energy','Value chain'][k - 1]}</label>`).join('')}</fieldset>
       <fieldset><legend>Start with</legend><label class="chk"><input type="radio" name="dat" value="sample" ${s.data === 'sample' ? 'checked' : ''}> Sample data to explore every feature</label><label class="chk"><input type="radio" name="dat" value="empty" ${s.data === 'empty' ? 'checked' : ''}> An empty inventory</label></fieldset>
       <p class="err" id="su-err" role="alert"></p><div class="row2"><button class="pbtn ghost" type="button" id="su-back">Back</button><button class="pbtn" type="submit">Create workspace</button></div></form>`,
-    `<div class="ready">${LOGO}<h1>Your GreenLedger workspace is ready.</h1><p class="sub">${esc(s.company)} · ${s.sites.length} ${s.sites.length === 1 ? 'site' : 'sites'} · ${esc(s.boundary)} · ${s.year}</p>
+    `<div class="ready">${LOGO}<h1>Your CarbonAxis workspace is ready.</h1><p class="sub">${esc(s.company)} · ${s.sites.length} ${s.sites.length === 1 ? 'site' : 'sites'} · ${esc(s.boundary)} · ${s.year}</p>
       <a class="pbtn wide" href="#/dashboard" id="su-enter">Enter dashboard →</a><p class="fine">Tip: press Ctrl K anywhere to search or add an activity by typing.</p></div>`];
   return authShell(bar + body[s.step]); }
 function pwScore(p){ let sc = 0; if (p.length >= 8) sc++; if (p.length >= 12) sc++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) sc++; if (/\d/.test(p)) sc++; if (/[^A-Za-z0-9]/.test(p)) sc++; return Math.min(4, sc); }
@@ -6062,7 +6080,7 @@ function renderPublic(p){
   else if (p === 'forgot'){ html = pageForgot(); bind = () => bindAuth('forgot'); }
   else { html = pageLanding(); bind = bindLanding; }
   el.innerHTML = html; el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
-  document.title = p === 'login' ? 'Log in · GreenLedger' : p === 'signup' ? 'Create your account · GreenLedger' : 'GreenLedger · Carbon intelligence';
+  document.title = p === 'login' ? 'Log in · CarbonAxis' : p === 'signup' ? 'Create your account · CarbonAxis' : 'GreenLedger · Carbon intelligence';
   try { bind(); } catch(e){ console.error(e); }
 }
 
@@ -6469,7 +6487,7 @@ function bindDashboard(){
     const body = $('#ex-body'); body.innerHTML = exBody(k, t, acts); body.setAttribute('aria-labelledby', 'ext-' + k);
     v.querySelectorAll('[data-ex]').forEach(b => { const on = b.dataset.ex === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     v.querySelectorAll('#m-explorer .d-3dbtn[data-open3d], #m-explorer .d-3dbtn[data-full3d]').forEach(o3 => { o3.dataset[o3.dataset.open3d ? 'open3d' : 'full3d'] = k === 'flow' ? 'flow' : 'footprint'; });
-    history.replaceState(history.state, '', dashUrl()); document.title = hrefLabel(location.hash) + ' · GreenLedger'; };
+    history.replaceState(history.state, '', dashUrl()); document.title = hrefLabel(location.hash) + ' · CarbonAxis'; };
   v.addEventListener('click', e => {
     const b = e.target.closest('[data-ex],[data-lens],[data-dsite],[data-dmethod],[data-dscope],[data-dtrend],[data-gapfill],#attn-more'); if (!b || b.disabled) return;
     if (b.dataset.ex){ if (b.dataset.ex !== d.ex) showEx(b.dataset.ex); }
@@ -7134,7 +7152,7 @@ async function askCp(q){ cp.msgs.push({ u:1, t:q }); onb('copilot'); const la = 
       body: JSON.stringify({ question: q, state: S })
     });
     const d = await res.json();
-    cp.msgs.push({ t: d.reply, focus: d.focus, apply: d.applyLevers, src: 'GreenLedger AI Engine' });
+    cp.msgs.push({ t: d.reply, focus: d.focus, apply: d.applyLevers, src: 'CarbonAxis AI Engine' });
     if (d.focus && !d.focus.startsWith('explore')) focusTarget(d.focus);
     if (d.applyLevers) applyPlanLevers(d.applyLevers);
   } catch(e) {
@@ -7525,7 +7543,7 @@ function render(){
   if (bind) try { bind(); } catch(e){ console.error(e); }
   // clickable rows, bars and cards behave like links: focusable, Enter opens, status shows the destination
   nv.querySelectorAll('[data-href]').forEach(el => { if (!el.closest('a,button') && !el.hasAttribute('tabindex')){ el.tabIndex = 0; el.setAttribute('role', 'link'); } });
-  document.title = hrefLabel(location.hash) + ' · GreenLedger';
+  document.title = hrefLabel(location.hash) + ' · CarbonAxis';
   if (cp.open) drawCp();
 }
 // rows, bars and cards with data-href act like links: Ctrl/⌘/Shift-click or middle-click opens a new tab

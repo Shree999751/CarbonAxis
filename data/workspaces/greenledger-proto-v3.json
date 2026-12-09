@@ -3372,7 +3372,7 @@
       "note": "No investments or financed emissions."
     }
   },
-  "n": 1205,
+  "n": 1206,
   "seedMore": true,
   "audit": [
     {
@@ -3428,6 +3428,18 @@
       "who": "User",
       "what": "Deleted A-1205 (1200 diesel)",
       "ref": "A-1205"
+    },
+    {
+      "at": 1796792594612,
+      "who": "User",
+      "what": "Added A-1206: 1200 diesel at pune",
+      "ref": "A-1206"
+    },
+    {
+      "at": 1796792594645,
+      "who": "User",
+      "what": "Deleted A-1206 (1200 diesel)",
+      "ref": "A-1206"
     }
   ],
   "frameworks": {
@@ -3448,5 +3460,5 @@
     "ppp": null,
     "cctsTarget": null
   },
-  "ver": 4
+  "ver": 6
 }

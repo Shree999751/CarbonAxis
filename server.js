@@ -102,7 +102,7 @@ app.get(['/health', '/api/health'], (req, res) => {
   const sitesCount = ws && ws.sites ? ws.sites.length : 0;
   res.json({
     status: 'healthy',
-    product: 'GreenLedger GHG Carbon Accounting Engine',
+    product: 'CarbonAxis GHG Carbon Accounting Engine',
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString(),
     metrics: {
@@ -654,14 +654,14 @@ app.use(express.static(__dirname));
 
 // Default root route
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'greenledger-redesign-v3.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Start Server
 app.listen(PORT, () => {
   console.log(`=======================================================`);
-  console.log(`  GreenLedger GHG Server running smoothly on http://localhost:${PORT}`);
-  console.log(`  Static Frontend: http://localhost:${PORT}/greenledger-redesign-v3.html`);
+  console.log(`  CarbonAxis GHG Server running smoothly on http://localhost:${PORT}`);
+  console.log(`  Frontend: http://localhost:${PORT}/`);
   console.log(`  REST API Health: http://localhost:${PORT}/api/health`);
   console.log(`=======================================================`);
 });

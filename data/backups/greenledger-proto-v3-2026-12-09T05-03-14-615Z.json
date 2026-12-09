@@ -108,7 +108,7 @@
   ],
   "acts": [
     {
-      "id": "A-1204",
+      "id": "A-1206",
       "f": "diesel",
       "site": "pune",
       "month": 1,
@@ -120,7 +120,7 @@
       "by": "User",
       "byRole": "Contributor",
       "status": "Submitted",
-      "at": 1793812951388
+      "at": 1796792594612
     },
     {
       "id": "A-1001",
@@ -3387,7 +3387,7 @@
       "note": "No investments or financed emissions."
     }
   },
-  "n": 1204,
+  "n": 1206,
   "seedMore": true,
   "audit": [
     {
@@ -3425,6 +3425,30 @@
       "who": "User",
       "what": "Added A-1204: 1200 diesel at pune",
       "ref": "A-1204"
+    },
+    {
+      "at": 1793812951596,
+      "who": "User",
+      "what": "Deleted A-1204 (1200 diesel)",
+      "ref": "A-1204"
+    },
+    {
+      "at": 1793814220836,
+      "who": "User",
+      "what": "Added A-1205: 1200 diesel at pune",
+      "ref": "A-1205"
+    },
+    {
+      "at": 1793814220915,
+      "who": "User",
+      "what": "Deleted A-1205 (1200 diesel)",
+      "ref": "A-1205"
+    },
+    {
+      "at": 1796792594612,
+      "who": "User",
+      "what": "Added A-1206: 1200 diesel at pune",
+      "ref": "A-1206"
     }
   ],
   "frameworks": {
@@ -3445,5 +3469,5 @@
     "ppp": null,
     "cctsTarget": null
   },
-  "ver": 1
+  "ver": 5
 }

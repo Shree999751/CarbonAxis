@@ -1,7 +1,7 @@
 {
-  "name": "greenledger",
+  "name": "carbonaxis",
   "version": "3.0.0",
-  "description": "GreenLedger Enterprise GHG & Carbon Accounting Engine",
+  "description": "CarbonAxis Enterprise GHG & Carbon Accounting Engine",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
