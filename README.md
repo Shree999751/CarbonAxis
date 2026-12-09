@@ -2,6 +2,8 @@
 
 CarbonAxis is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon footprint management platform. Built to support dual Scope 2 accounting, 15 Scope 3 categories, BRSR (SEBI), CSRD (ESRS E1), GHG Protocol, and CDP reporting standards.
 
+> **Built for Big 4 Clients:** Designed specifically for Big 4 advisory and assurance engagements—featuring auditor-traceable emission factors, maker-checker review queues, period locking, and compliance-ready disclosures.
+
 ## Features
 
 - **Scope 1, 2, & 3 Carbon Inventory**: Full lifecycle emissions calculation using IPCC AR6 GWP, US EPA 2025, CEA v21.0, and DESNZ factors.
