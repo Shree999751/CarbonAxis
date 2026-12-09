@@ -1,5 +1,7 @@
 # CarbonAxis — Enterprise GHG & Carbon Accounting Engine
 
+**Live App:** [https://carbonaxis.onrender.com](https://carbonaxis.onrender.com)
+
 CarbonAxis is an enterprise-grade Greenhouse Gas (GHG) accounting and carbon footprint management platform. Built to support dual Scope 2 accounting, 15 Scope 3 categories, BRSR (SEBI), CSRD (ESRS E1), GHG Protocol, and CDP reporting standards.
 
 > **Built for Big 4 Clients:** Designed specifically for Big 4 advisory and assurance engagements—featuring auditor-traceable emission factors, maker-checker review queues, period locking, and compliance-ready disclosures.
@@ -42,7 +44,7 @@ This repository includes a [`render.yaml`](render.yaml) Blueprint for one-click 
 1. Go to the [Render Dashboard](https://dashboard.render.com/) and click **New +** → **Blueprint** (or **Web Service**).
 2. Connect your GitHub repository: `Shree999751/CarbonAxis`.
 3. Render automatically detects `render.yaml` (`npm install` / `npm start` / `/api/health`).
-4. Click **Apply** — your live URL (e.g., `https://carbonaxis.onrender.com`) will be ready in ~1–2 minutes.
+4. Click **Apply** — the live app is hosted at **[https://carbonaxis.onrender.com](https://carbonaxis.onrender.com)**.
 
 > **Note:** On Render's free tier, local disk writes reset when the service spins down. For permanent server-side persistence of `data/` and `uploads/`, attach a Render Persistent Disk on a paid instance.
 
